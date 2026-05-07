@@ -1,0 +1,50 @@
+\documentclass[a4paper,12pt]{report}
+\input{preamble}
+
+\begin{document}
+
+% ===== الصفحات الأولى (ترقيم روماني) =====
+\pagenumbering{roman}
+\pagestyle{frontback}
+
+\input{Content/00_FrontMatter/Text/page_de_garde}
+\input{Content/00_FrontMatter/Text/dedicace}
+\input{Content/00_FrontMatter/Text/remerciements}
+\input{Content/00_FrontMatter/Text/resume}
+
+% فهرس المحتويات
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+\input{Content/00_FrontMatter/Text/abreviations}
+
+% ===== المحتوى الرئيسي (ترقيم عربي) =====
+\newpage
+\pagenumbering{arabic}
+
+% المقدمة: تصميم frontback (خارج الفصول)
+\pagestyle{frontback}
+\input{Content/01_Introduction/Text/introduction}
+
+% الفصول: تصميم chapterstyle (اسم الفصل يمين + المبحث يسار)
+\pagestyle{chapterstyle}
+\input{Content/02_Chapter1/Text/chapter1}
+\input{Content/03_Chapter2/Text/chapter2}
+\input{Content/04_Chapter3/Text/chapter3}
+
+% الخاتمة: تصميم frontback
+\pagestyle{frontback}
+\input{Content/05_Conclusion/Text/conclusion}
+
+% ===== قائمة المراجع =====
+\printbibliography[title={قائمة المصادر والمراجع}]
+\addcontentsline{toc}{chapter}{قائمة المصادر والمراجع}
+
+% ===== الملاحق =====
+\appendix
+\input{Content/07_Appendices/Text/appendices}
+
+\end{document}

@@ -1,0 +1,44 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  level/.style={
+    rectangle, draw=gold, fill=gold!8,
+    minimum width=1.8cm, minimum height=0.8cm,
+    align=center, rounded corners=2pt, line width=0.5pt
+  },
+  root/.style={
+    rectangle, draw=gold, fill=gold!20,
+    minimum width=3cm, minimum height=0.9cm,
+    align=center, rounded corners=3pt, line width=0.8pt
+  }
+]
+  \node[root] (root) at (0,0) {\textbf{التحليل اللغوي الجنائي}};
+  \node[level] (l1) at (-5.4,-1.8) {الصوتي};
+  \node[level] (l2) at (-3.6,-1.8) {الصرفي};
+  \node[level] (l3) at (-1.8,-1.8) {النحوي};
+  \node[level] (l4) at (0,-1.8)    {المعجمي};
+  \node[level] (l5) at (1.8,-1.8)  {الدلالي};
+  \node[level] (l6) at (3.6,-1.8)  {التداولي};
+  \node[level] (l7) at (5.4,-1.8)  {الخطابي};
+  \foreach \n in {l1,l2,l3,l4,l5,l6,l7}{
+    \draw[gold, line width=0.5pt] (root.south) -- (\n.north);
+  }
+  \node[font=\tiny, text width=1.6cm, align=center] at (-5.4,-2.7) {البصمة\\الصوتية};
+  \node[font=\tiny, text width=1.6cm, align=center] at (-3.6,-2.7) {بنية\\الكلمات};
+  \node[font=\tiny, text width=1.6cm, align=center] at (-1.8,-2.7) {طول\\الجمل};
+  \node[font=\tiny, text width=1.6cm, align=center] at (0,-2.7)    {اختيار\\الألفاظ};
+  \node[font=\tiny, text width=1.6cm, align=center] at (1.8,-2.7)  {المعنى\\المقصود};
+  \node[font=\tiny, text width=1.6cm, align=center] at (3.6,-2.7)  {النية\\والمقاصد};
+  \node[font=\tiny, text width=1.6cm, align=center] at (5.4,-2.7)  {بنية\\النص};
+\end{tikzpicture}
+\end{document}
+

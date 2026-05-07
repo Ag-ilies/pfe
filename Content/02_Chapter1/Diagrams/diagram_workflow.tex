@@ -1,0 +1,32 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  step/.style={
+    rectangle, draw=gold, fill=gold!8,
+    minimum width=2.4cm, minimum height=1cm,
+    text width=2.2cm, align=center,
+    rounded corners=3pt, line width=0.5pt
+  },
+  arrow/.style={-{Stealth[length=4pt]}, gold, line width=0.7pt}
+]
+  \node[step] (s1) at (0,0)   {تلقي\\المادة اللغوية};
+  \node[step] (s2) at (3.2,0) {تفريغ\\وتحضير};
+  \node[step] (s3) at (6.4,0) {التحليل\\متعدد المستويات};
+  \node[step] (s4) at (9.6,0) {المقارنة\\مع نصوص مرجعية};
+  \node[step] (s5) at (4.8,-2) {كتابة\\التقرير النهائي};
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) |- (s5);
+\end{tikzpicture}
+\end{document}
+

@@ -1,0 +1,44 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  box/.style={
+    rectangle, draw=gold, fill=gold!8,
+    minimum width=4cm, minimum height=1.8cm,
+    text width=3.5cm, align=center,
+    rounded corners=3pt, line width=0.5pt
+  },
+  vs/.style={
+    circle, draw=gold, fill=gold!20,
+    minimum size=1cm, font=\bfseries,
+    line width=0.6pt
+  }
+]
+  \node[box] (left) at (-3.5,0) {%
+    \textbf{اللغة كدليل مباشر}\\[3pt]
+    {\footnotesize سب، تهديد، تشهير،}\\
+    {\footnotesize ابتزاز، تحريض}
+  };
+  \node[box] (right) at (3.5,0) {%
+    \textbf{اللغة كقرينة مساعدة}\\[3pt]
+    {\footnotesize الجريمة غير لغوية}\\
+    {\footnotesize لكن اللغة تساعد}
+  };
+  \node[vs] at (0,0) {أم};
+  \draw[gold, line width=0.5pt] (left.east) -- (-0.6,0);
+  \draw[gold, line width=0.5pt] (0.6,0) -- (right.west);
+  \node[font=\footnotesize, text width=9cm, align=center] at (0,-1.8) {%
+    في كلتا الحالتين، الدليل اللغوي \textbf{جزء من منظومة أدلة}\\
+    ولا يكفي وحده للإدانة (العصيمي، 2018)
+  };
+\end{tikzpicture}
+\end{document}
+

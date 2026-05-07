@@ -1,0 +1,68 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\definecolor{darkgray}{HTML}{444444}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  topbox/.style={
+    rectangle, draw=gold, fill=gold!20,
+    text width=4cm, align=center,
+    rounded corners=5pt, line width=0.8pt,
+    minimum height=1.4cm, inner sep=6pt,
+    font=\bfseries\small
+  },
+  subbox/.style={
+    rectangle, draw=gold!60, fill=gold!5,
+    text width=3.5cm, align=center,
+    rounded corners=3pt, line width=0.5pt,
+    minimum height=1.2cm, inner sep=5pt,
+    font=\footnotesize
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  \node[font=\large\bfseries, text=gold] at (0, 3.5) {\RL{تطبيقات اللسانيات الجنائية}};
+
+  \node[topbox] (inv) at (-6, 1.8) {\RL{التحقيقات الجنائية}};
+  \node[topbox] (court) at (0, 1.8) {\RL{قاعة المحكمة}};
+  \node[topbox] (digital) at (6, 1.8) {\RL{الفضاء الرقمي}};
+
+  \node[subbox] (inv1) at (-6, 0) {\RL{تحليل الأدلة اللغوية}};
+  \node[subbox] (inv2) at (-6, -1.6) {\RL{توجيه دائرة المشتبه بهم}};
+  \node[subbox] (inv3) at (-6, -3.2) {\RL{تحليل التسجيلات الصوتية}};
+
+  \node[subbox] (c1) at (0, 0) {\RL{شهادة الخبير اللساني}};
+  \node[subbox] (c2) at (0, -1.6) {\RL{تفسير الألفاظ القانونية}};
+  \node[subbox] (c3) at (0, -3.2) {\RL{تقييم الاعترافات}};
+
+  \node[subbox] (d1) at (6, 0) {\RL{وسائل التواصل الاجتماعي}};
+  \node[subbox] (d2) at (6, -1.6) {\RL{رسائل البريد والتهديد}};
+  \node[subbox] (d3) at (6, -3.2) {\RL{الجرائم الإلكترونية}};
+
+  \draw[arrow] (inv.south) -- (inv1.north);
+  \draw[arrow] (inv1.south) -- (inv2.north);
+  \draw[arrow] (inv2.south) -- (inv3.north);
+
+  \draw[arrow] (court.south) -- (c1.north);
+  \draw[arrow] (c1.south) -- (c2.north);
+  \draw[arrow] (c2.south) -- (c3.north);
+
+  \draw[arrow] (digital.south) -- (d1.north);
+  \draw[arrow] (d1.south) -- (d2.north);
+  \draw[arrow] (d2.south) -- (d3.north);
+
+  \node[draw=gold, fill=gold!5, rounded corners=3pt, text width=16cm, align=center,
+        font=\footnotesize, inner sep=6pt] at (0, -4.8) {%
+    \RL{\textcolor{gold}{\textbf{المنهج المشترك:}} الاستناد إلى البيانات اللغوية الموضوعية والمعايير العلمية لا إلى الحدس الشخصي}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

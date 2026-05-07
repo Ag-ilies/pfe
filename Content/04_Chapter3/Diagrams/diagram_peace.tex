@@ -1,0 +1,51 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.multipart, backgrounds, calc}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=1.5cm and 0.5cm,
+    font=\small,
+    box/.style={
+        rectangle, draw=gold, fill=gold!10, text width=6cm,
+        minimum height=1.5cm, align=center, rounded corners=3pt,
+        line width=1pt
+    },
+    arrow/.style={
+        -{Stealth[scale=1.2]}, draw=gold, thick
+    }
+]
+
+\node[box] (P) {\textbf{\pardir TRT \textdir TRT التحضير والتخطيط = P}\\ \rlap{\textenglish{Preparation and Planning}}};
+\node[box, below=of P] (E) {\textbf{\pardir TRT \textdir TRT الاشتباك والشرح = E}\\ \rlap{\textenglish{Engage and Explain}}};
+\node[box, below=of E] (A) {\textbf{\pardir TRT \textdir TRT الرواية والتوضيح والتحدي = A}\\ \rlap{\textenglish{Account, Clarify, Challenge}}};
+\node[box, below=of A] (C) {\textbf{\pardir TRT \textdir TRT الإغلاق = C}\\ \rlap{\textenglish{Closure}}};
+\node[box, below=of C] (E2) {\textbf{\pardir TRT \textdir TRT التقييم = E}\\ \rlap{\textenglish{Evaluate}}};
+
+\draw[arrow] (P) -- (E);
+\draw[arrow] (E) -- (A);
+\draw[arrow] (A) -- (C);
+\draw[arrow] (C) -- (E2);
+
+% Add side notes to make it larger and more detailed
+\node[text width=6cm, right=1.5cm of P, align=right] {\pardir TRT \textdir TRT فهم القضية، وضع خطة لاستراتيجية المقابلة، تحديد الأهداف بوضوح.};
+\node[text width=6cm, right=1.5cm of E, align=right] {\pardir TRT \textdir TRT بناء الثقة، شرح سبب المقابلة وحقوق المشتبه به بطريقة مفهومة.};
+\node[text width=6cm, right=1.5cm of A, align=right] {\pardir TRT \textdir TRT الحصول على رواية حرة، طرح أسئلة استيضاحية، ثم مواجهة التناقضات بالأدلة.};
+\node[text width=6cm, right=1.5cm of C, align=right] {\pardir TRT \textdir TRT تلخيص ما قيل وإعطاء المشتبه به فرصة نهائية للإضافة قبل الإنهاء.};
+\node[text width=6cm, right=1.5cm of E2, align=right] {\pardir TRT \textdir TRT تقييم نتائج الاستجواب: هل تحققت الأهداف؟ وماذا يعني ذلك قانونياً؟.};
+
+\draw[dotted, thick, gold!50] (P.east) -- ([xshift=1.3cm]P.east);
+\draw[dotted, thick, gold!50] (E.east) -- ([xshift=1.3cm]E.east);
+\draw[dotted, thick, gold!50] (A.east) -- ([xshift=1.3cm]A.east);
+\draw[dotted, thick, gold!50] (C.east) -- ([xshift=1.3cm]C.east);
+\draw[dotted, thick, gold!50] (E2.east) -- ([xshift=1.3cm]E2.east);
+
+\end{tikzpicture}
+\end{document}
+

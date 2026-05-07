@@ -1,0 +1,103 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\definecolor{darkgray}{HTML}{444444}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  inbox/.style={
+    rectangle, draw=gold, fill=gold!10,
+    text width=3cm, align=center,
+    rounded corners=4pt, line width=0.6pt,
+    inner sep=6pt
+  },
+  aibox/.style={
+    rectangle, draw=darkgray, fill=gray!15,
+    text width=3.4cm, align=center,
+    rounded corners=4pt, line width=1.2pt, dashed,
+    inner sep=8pt
+  },
+  outbox/.style={
+    rectangle, draw=gold, fill=gold!10,
+    text width=3cm, align=center,
+    rounded corners=4pt, line width=0.6pt,
+    inner sep=6pt
+  },
+  resultbox/.style={
+    rectangle, draw=gold, fill=white,
+    text width=4cm, align=center,
+    rounded corners=4pt, line width=0.5pt,
+    inner sep=6pt
+  },
+  decisionbox/.style={
+    diamond, draw=gold, fill=gold!20,
+    text width=2.2cm, align=center,
+    inner sep=2pt, font=\footnotesize
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  % العنوان
+  \node[font=\large\bfseries, text=gold] at (0, 3) {\RL{إشكالية الصندوق الأسود في الذكاء الاصطناعي}};
+
+  % المدخل
+  \node[inbox] (input) at (-5.5, 1) {%
+    {\bfseries\RL{نص مجهول}}\\[4pt]
+    \RL{\footnotesize الكاتب}%
+  };
+
+  % الصندوق الأسود (تغيير الشكل ليبدو كصندوق مخفي أبسط)
+  \node[aibox] (bb) at (0, 1) {%
+    {\bfseries\RL{خوارزمية معقدة}}\\[2pt]
+    {\RL{\footnotesize (صندوق أسود)}}\\[3pt]
+    {\color{darkgray}\Huge ?}%
+  };
+
+  % المخرج
+  \node[outbox] (output) at (5.5, 1) {%
+    {\bfseries\color{gold}\RL{النتيجة:}}\\[4pt]
+    \RL{\footnotesize الكاتب = فلان}\\
+    {\footnotesize 95\%}%
+  };
+
+  \draw[arrow] (input.east) -- (bb.west) node[midway, above, font=\footnotesize] {\RL{تحليل}};
+  \draw[arrow] (bb.east) -- (output.west) node[midway, above, font=\footnotesize] {\RL{قرار}};
+
+  % سؤال القاضي
+  \node[decisionbox] (q) at (0, -1) {\RL{هل يقبل القاضي النتيجة؟}};
+  \draw[arrow, dashed] (bb.south) -- (q.north);
+
+  % الخبير البشري
+  \node[resultbox] (human) at (-4.5, -3.2) {%
+    {\bfseries\color{gold}\RL{الخبير البشري}}\\[4pt]
+    \RL{\footnotesize يشرح خطوة بخطوة}\\[2pt]
+    \RL{\footnotesize قابل للتحقق}\\[4pt]
+    {\footnotesize\bfseries\color{gold}\RL{مقبول قضائياً}}%
+  };
+
+  % الخوارزمية
+  \node[resultbox] (algo) at (4.5, -3.2) {%
+    {\bfseries\RL{الخوارزمية}}\\[4pt]
+    \RL{\footnotesize لا تشرح قرارها}\\[2pt]
+    \RL{\footnotesize صندوق أسود}\\[4pt]
+    {\footnotesize\color{gold}\RL{معيار دوبرت؟}}%
+  };
+
+  \draw[arrow] (q.west) -- (human.north);
+  \draw[arrow] (q.east) -- (algo.north);
+
+  % الخلاصة
+  \node[draw=gold, fill=gold!5, rounded corners=3pt, text width=12cm, align=center,
+        font=\footnotesize, inner sep=6pt] at (0, -5) {%
+    \RL{\textcolor{gold}{\textbf{المعضلة:}} الدقة مقابل الشفافية — القضاء يحتاج منهجاً قابلاً للتفسير والتكرار}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

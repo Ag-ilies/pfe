@@ -1,0 +1,61 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes.callouts, positioning, arrows.meta, fit, backgrounds, shadows}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+
+\begin{document}
+\begin{tikzpicture}[
+    note/.style={
+        rectangle, draw=gold, fill=yellow!10, text width=6cm,
+        minimum height=3.5cm, align=center, drop shadow,
+        font=\itshape, rounded corners
+    },
+    header/.style={
+        font=\bfseries\large, text=gold
+    },
+    labelA/.style={
+        rectangle, draw=gold!70, fill=gold!10, rounded corners,
+        font=\small, align=center, text width=5cm
+    },
+    labelF/.style={
+        rectangle, draw=red!70, fill=red!10, rounded corners,
+        font=\small, align=center, text width=5cm
+    }
+]
+
+% Authentic Note
+\node[header] (H1) {\pardir TRT \textdir TRT رسالة انتحار حقيقية (أصلية)};
+\node[note, below=0.5cm of H1] (N1) {
+\parbox{5.5cm}{\pardir TRT \textdir TRT \raggedleft \linespread{1.3}\selectfont "أنا آسف جداً.. المشكلة أنني لم أعد أحتمل هذا الألم. أرجوكم اعتنوا ببعضكم. لا تلوموا أحداً، الخطأ خطئي. أحبكم."}
+};
+
+% Fake Note
+\node[header, right=4cm of H1] (H2) {\pardir TRT \textdir TRT رسالة انتحار مزيفة (مكتوبة من القاتل)};
+\node[note, below=0.5cm of H2] (N2) {
+\parbox{5.5cm}{\pardir TRT \textdir TRT \raggedleft \linespread{1.3}\selectfont "فقدت كل أموالي بسبب نصب الشركة العقارية، هم السبب في دمار حياتي ولا أستطيع العيش بعد الآن. الديون تراكمت ولن أتمكن من دفعها."}
+};
+
+% Analysis authentic
+\node[labelA, below=1cm of N1] (A1) {\pardir TRT \textdir TRT تركيز مكثف على المشاعر المباشرة};
+\node[labelA, below=0.3cm of A1] (A2) {\pardir TRT \textdir TRT ضمير المتكلم (أنا) حاضر بقوة};
+\node[labelA, below=0.3cm of A2] (A3) {\pardir TRT \textdir TRT عدم إلقاء اللوم على الآخرين (استيعاب الذنب)};
+
+% Analysis fake
+\node[labelF, below=1cm of N2] (F1) {\pardir TRT \textdir TRT تركيز على سرد الوقائع والمبررات المادية};
+\node[labelF, below=0.3cm of F1] (F2) {\pardir TRT \textdir TRT الإلحاح في توجيه التهم للغير لتبرئة الذات};
+\node[labelF, below=0.3cm of F2] (F3) {\pardir TRT \textdir TRT لغة عقلانية تفتقر للعاطفة المباشرة العميقة};
+
+\draw[-{Stealth}, gold, thick] (N1) -- (A1);
+\draw[-{Stealth}, red!70, thick] (N2) -- (F1);
+
+% VS circle
+\node[circle, fill=gold, text=white, font=\bfseries\large, inner sep=6pt, drop shadow] at ($(N1)!0.5!(N2)$) {مقارنة};
+
+\end{tikzpicture}
+\end{document}
+

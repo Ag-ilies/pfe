@@ -1,0 +1,65 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  pioneer/.style={
+    rectangle, draw=gold, fill=gold!15,
+    text width=2.8cm, align=center,
+    rounded corners=3pt, line width=0.6pt,
+    minimum height=1.2cm, inner sep=4pt,
+    font=\small\bfseries
+  },
+  method/.style={
+    rectangle, draw=gold!50, fill=gold!5,
+    text width=2.8cm, align=center,
+    rounded corners=2pt, line width=0.4pt,
+    minimum height=1.4cm, inner sep=4pt,
+    font=\footnotesize
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  % הرواد — من يمين إلى يسار بالترتيب الزمني
+  \node[pioneer] (sv) at ( 8, 1) {\RL{سفارتفيك}\\{\normalfont\small 1968م}};
+  \node[pioneer] (sh) at ( 4, 1) {\RL{شوي}\\{\normalfont\small 1980م}};
+  \node[pioneer] (co) at ( 0, 1) {\RL{كولتهارد}\\{\normalfont\small 1990م}};
+  \node[pioneer] (ol) at (-4, 1) {\RL{أولسون}\\{\normalfont\small 2004م}};
+  \node[pioneer] (gi) at (-8, 1) {\RL{جيبونز}\\{\normalfont\small 2003م}};
+
+  % المناهج
+  \node[method, below=0.3cm of sv] (msv) {\RL{التحليل النحوي المقارن}\\\RL{مقارنة بنية الجمل}};
+  \node[method, below=0.3cm of sh] (msh) {\RL{التحليل التداولي}\\\RL{المقاصد خلف الكلمات}};
+  \node[method, below=0.3cm of co] (mco) {\RL{لسانيات المتون}\\\RL{التحليل الإحصائي}};
+  \node[method, below=0.3cm of ol] (mol) {\RL{المنهج التكاملي}\\\RL{جميع المستويات}};
+  \node[method, below=0.3cm of gi] (mgi) {\RL{اللسانيات الاجتماعية}\\\RL{الفئات الهشة}};
+
+  % الأسهم بين الرواد (من اليمين لليسار)
+  \draw[arrow] (sv.west) -- (sh.east);
+  \draw[arrow] (sh.west) -- (co.east);
+  \draw[arrow] (co.west) -- (ol.east);
+  \draw[arrow] (ol.west) -- (gi.east);
+
+  % الأسهم الرأسية
+  \draw[arrow, dashed, gold!60] (sv.south) -- (msv.north);
+  \draw[arrow, dashed, gold!60] (sh.south) -- (msh.north);
+  \draw[arrow, dashed, gold!60] (co.south) -- (mco.north);
+  \draw[arrow, dashed, gold!60] (ol.south) -- (mol.north);
+  \draw[arrow, dashed, gold!60] (gi.south) -- (mgi.north);
+
+  % الخلاصة
+  \node[draw=gold, fill=gold!5, rounded corners=3pt, text width=16cm, align=center,
+        font=\normalsize\bfseries, inner sep=6pt] at (0, -3.2) {%
+    \RL{\textcolor{gold}{كل رائد بنى على سابقه:} من الملاحظة إلى التطبيق إلى المأسسة إلى التأليف إلى العدالة الاجتماعية}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

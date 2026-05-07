@@ -1,0 +1,86 @@
+﻿\documentclass[border=12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\definecolor{truegreen}{HTML}{444444}
+\definecolor{falsered}{HTML}{666666}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  header/.style={
+    rectangle, draw=gold, fill=gold!25,
+    minimum width=5.2cm, minimum height=0.9cm,
+    align=center, font=\bfseries, line width=0.8pt,
+    rounded corners=3pt
+  },
+  cellTrue/.style={
+    rectangle, draw=truegreen!70, fill=truegreen!8,
+    minimum width=5.2cm, minimum height=1.2cm,
+    text width=4.8cm, align=right,
+    rounded corners=2pt, line width=0.5pt,
+    inner sep=5pt, font=\footnotesize
+  },
+  cellFalse/.style={
+    rectangle, draw=falsered!70, fill=falsered!8,
+    minimum width=5.2cm, minimum height=1.2cm,
+    text width=4.8cm, align=right,
+    rounded corners=2pt, line width=0.5pt,
+    inner sep=5pt, font=\footnotesize
+  },
+  criterion/.style={
+    rectangle, draw=gold!70, fill=gold!12,
+    minimum width=3.8cm, minimum height=1.2cm,
+    text width=3.4cm, align=center,
+    rounded corners=2pt, line width=0.5pt,
+    inner sep=5pt, font=\small\bfseries
+  }
+]
+
+  % العنوان
+  \node[font=\large\bfseries, text=gold] at (0.4, 1.3) {\RL{معايير التمييز بين الاعتراف الصادق والاعتراف المنتزع}};
+
+  % رؤوس الأعمدة
+  \node[header, text=truegreen] at (-5.2, 0)  {\RL{الاعتراف الصادق}};
+  \node[header, text=gold]      at (0.4,  0)  {\RL{المعيار اللساني}};
+  \node[header, text=falsered]  at (6.0,  0)  {\RL{الاعتراف المنتزع}};
+
+  % صف 1: التطابق الأسلوبي
+  \node[cellTrue]  at (-5.2,-1.6)  {\RL{يتوافق مع المستوى التعليمي الفعلي للمتهم ومعجمه اليومي الموثق}};
+  \node[criterion] at (0.4,-1.6)   {\RL{التطابق الأسلوبي}};
+  \node[cellFalse] at (6.0,-1.6)   {\RL{لغة رسمية أو مختلفة جذرياً عن مستوى المتهم: توحي بإملاء}};
+
+  % صف 2: المعرفة التفصيلية
+  \node[cellTrue]  at (-5.2,-3.2)  {\RL{يتضمن تفاصيل حسية دقيقة لا يعرفها إلا من كان في مكان الحادثة}};
+  \node[criterion] at (0.4,-3.2)   {\RL{المعرفة التفصيلية}};
+  \node[cellFalse] at (6.0,-3.2)   {\RL{تفاصيل مبهمة أو مستمدة مما أخبره المحقق به سابقاً}};
+
+  % صف 3: البنية الحوارية
+  \node[cellTrue]  at (-5.2,-4.8)  {\RL{استجابة عفوية، تصحيح ذاتي، تردد طبيعي في مواضع الذاكرة}};
+  \node[criterion] at (0.4,-4.8)   {\RL{البنية الحوارية}};
+  \node[cellFalse] at (6.0,-4.8)   {\RL{إجابات جاهزة، قساوة في التسلسل، تتطابق مع أسئلة المحقق}};
+
+  % صف 4: تأطير الذنب
+  \node[cellTrue]  at (-5.2,-6.4)  {\RL{مسؤولية ذاتية واضحة، ضمير المتكلم المفرد «أنا» بشكل مباشر}};
+  \node[criterion] at (0.4,-6.4)   {\RL{تأطير الذنب}};
+  \node[cellFalse] at (6.0,-6.4)   {\RL{تعابير مبهمة كـ«كان يجب أن»، تهرب من ضمير المتكلم}};
+
+  % صف 5: الاتساق
+  \node[cellTrue]  at (-5.2,-8.0)  {\RL{يتسق مع تصريحات أخرى ومع الوقائع المادية المستقلة}};
+  \node[criterion] at (0.4,-8.0)   {\RL{الاتساق الداخلي}};
+  \node[cellFalse] at (6.0,-8.0)   {\RL{تناقضات مع تصريحات سابقة أو مع أدلة مادية مستقلة}};
+
+  % الخلاصة
+  \node[draw=gold, fill=gold!5, rounded corners=3pt,
+        text width=14cm, align=center, font=\footnotesize,
+        inner sep=7pt] at (0.4, -9.6) {%
+    \RL{\textcolor{gold}{\textbf{المرجع المنهجي:}} سفارتفيك (1968)، كولتهارد (2007)، كاسن ورايتسمان (1985) — التحليل اللساني لا يُغني عن الدليل المادي بل يُكمله}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

@@ -1,0 +1,70 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  center/.style={
+    circle, draw=gold, fill=gold!20,
+    minimum size=3.2cm, align=center,
+    font=\bfseries\small, line width=1pt,
+    text width=2.8cm
+  },
+  field/.style={
+    rectangle, draw=gold, fill=gold!8,
+    minimum width=4.2cm, minimum height=2.2cm,
+    text width=3.8cm, align=center,
+    rounded corners=5pt, line width=0.7pt
+  },
+  arrow/.style={-Stealth, gold, line width=0.8pt}
+]
+
+  \node[center] (core) at (0,0) {\RL{اللسانيات}\\\RL{الجنائية}};
+
+  \node[field] (f1) at (0, 5.2) {%
+    {\bfseries\RL{تحليل الخطاب الجنائي}}\\[4pt]
+    {\footnotesize\RL{نصوص الاستجواب}}\\
+    {\footnotesize\RL{المرافعات والأحكام}}\\
+    {\footnotesize\RL{تبسيط اللغة القانونية}}
+  };
+
+  \node[field] (f2) at (5.8, 0) {%
+    {\bfseries\RL{تحديد هوية الكاتب}}\\[4pt]
+    {\footnotesize\RL{نسبة النص (Attribution)}}\\
+    {\footnotesize\RL{البصمة الأسلوبية}}\\
+    {\footnotesize\RL{التحقق والتوصيف}}
+  };
+
+  \node[field] (f3) at (0, -5.2) {%
+    {\bfseries\RL{تحليل الاعترافات}}\\[4pt]
+    {\footnotesize\RL{التمييز بين الصادق والمنتزع}}\\
+    {\footnotesize\RL{مؤشرات الضغط اللغوي}}\\
+    {\footnotesize\RL{الحوار وعدم التكافؤ}}
+  };
+
+  \node[field] (f4) at (-5.8, 0) {%
+    {\bfseries\RL{تحليل التهديدات}}\\[4pt]
+    {\footnotesize\RL{الرسائل المجهولة}}\\
+    {\footnotesize\RL{ابتزاز وتهديد رقمي}}\\
+    {\footnotesize\RL{تحديد الدوافع والأنماط}}
+  };
+
+  \draw[arrow] (core.north) -- (f1.south);
+  \draw[arrow] (core.east) -- (f2.west);
+  \draw[arrow] (core.south) -- (f3.north);
+  \draw[arrow] (core.west) -- (f4.east);
+
+  \node[draw=gold, fill=gold!5, rounded corners=3pt, text width=15cm, align=center,
+        font=\footnotesize, inner sep=6pt] at (0, -7.8) {%
+    \RL{\textcolor{gold}{\textbf{المجالات الأربعة الكبرى:}} تتكامل لتشكيل منظومة متكاملة في خدمة العدالة (جيبونز، 2003)}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

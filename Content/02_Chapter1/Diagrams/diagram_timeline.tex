@@ -1,0 +1,37 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize},
+  event/.style={
+    rectangle, draw=gold, fill=gold!8,
+    text width=3.5cm, align=center,
+    rounded corners=2pt, line width=0.5pt,
+    inner sep=3pt
+  }
+]
+  \draw[gold, line width=1pt] (0,0) -- (0,-14);
+  \foreach \y/\year/\desc in {
+    0/1932/قضية ليندبرغ,
+    -2/1968/سفارتفيك والمصطلح,
+    -4/1991/تبرئة مفجري برمنغهام,
+    -6/1993/شوي: جرائم اللغة,
+    -8/1994/تأسيس IAFL,
+    -10/2003/جيبونز: التصنيف,
+    -12/2008/أولسون: الكتاب المرجعي,
+    -14/2018/العصيمي: أول مرجع عربي%
+  }{
+    \fill[gold] (0,\y) circle (3pt);
+    \node[anchor=east, font=\small\bfseries, text=gold] at (-0.3,\y) {\year};
+    \node[event, anchor=west] at (0.3,\y) {\desc};
+  }
+\end{tikzpicture}
+\end{document}
+

@@ -1,0 +1,81 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  sysbox/.style={
+    rectangle, draw=gold, fill=gold!10,
+    minimum width=5.5cm, minimum height=2.8cm,
+    text width=5cm, align=center,
+    rounded corners=4pt, line width=0.6pt
+  },
+  titlebox/.style={
+    rectangle, draw=gold, fill=gold!30,
+    minimum width=5.5cm, minimum height=0.9cm,
+    text width=5cm, align=center,
+    rounded corners=3pt, line width=0.7pt,
+    font=\small\bfseries
+  },
+  resultbox/.style={
+    rectangle, draw=gold, fill=white,
+    minimum width=5.5cm, minimum height=2cm,
+    text width=5cm, align=center,
+    rounded corners=4pt, line width=0.5pt
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  % العنوان الرئيسي
+  \node[font=\large\bfseries, text=gold] (title) at (0, 3.5) {\RL{لماذا تقدّم الغرب وتأخر العرب؟}};
+
+  % النظام الأول
+  \node[titlebox] (t1) at (-4, 2) {\RL{القانون العام}\\{\footnotesize Common Law}};
+  \node[sysbox, below=0pt of t1, anchor=north] (s1) {%
+    \RL{\footnotesize بريطانيا $\cdot$ أمريكا $\cdot$ أستراليا}\\[4pt]
+    \RL{\footnotesize المرافعة الشفهية التنافسية}\\[3pt]
+    \RL{\footnotesize هيئة محلفين + شهود شفهيون}\\[4pt]
+    {\footnotesize\bfseries\color{gold}\RL{اللغة = محور المحاكمة}}%
+  };
+
+  % النظام الثاني
+  \node[titlebox] (t2) at (4, 2) {\RL{القانون المدني}\\{\footnotesize Civil Law}};
+  \node[sysbox, below=0pt of t2, anchor=north] (s2) {%
+    \RL{\footnotesize فرنسا $\cdot$ ألمانيا $\cdot$ الجزائر}\\[4pt]
+    \RL{\footnotesize التحقيق القضائي الكتابي}\\[3pt]
+    \RL{\footnotesize القاضي يدير التحقيق بنفسه}\\[4pt]
+    {\footnotesize\bfseries\color{gold}\RL{الملف المكتوب = المحور}}%
+  };
+
+  % النتيجة 1
+  \node[resultbox] (r1) at (-4, -2.5) {%
+    {\footnotesize\color{gold}\RL{حاجة طبيعية لخبراء لغويين}}\\[3pt]
+    \RL{\footnotesize ظهور اللسانيات الجنائية مبكراً}\\[2pt]
+    \RL{\footnotesize اعتراف قضائي رسمي}%
+  };
+
+  % النتيجة 2
+  \node[resultbox] (r2) at (4, -2.5) {%
+    {\footnotesize\color{gold}\RL{دور أقل للخبير اللغوي}}\\[3pt]
+    \RL{\footnotesize تأخر في تطور العلم}\\[2pt]
+    \RL{\footnotesize غياب الاعتراف القضائي}%
+  };
+
+  \draw[arrow] (s1.south) -- (r1.north);
+  \draw[arrow] (s2.south) -- (r2.north);
+
+  % خلاصة
+  \node[draw=gold, fill=gold!5, rounded corners=3pt, text width=15cm, align=center,
+        font=\footnotesize, inner sep=6pt] at (0, -4.5) {%
+    \RL{\textcolor{gold}{\textbf{خلاصة:}} التأخر العربي بنيوي وليس ثقافياً — النظام القضائي الموروث لا يمنح اللغة نفس المركزية}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

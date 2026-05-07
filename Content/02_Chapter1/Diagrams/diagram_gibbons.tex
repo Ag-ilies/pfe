@@ -1,0 +1,43 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  pillar/.style={
+    rectangle, draw=gold, fill=gold!8,
+    minimum width=3.2cm, minimum height=1.6cm,
+    text width=3cm, align=center,
+    rounded corners=3pt, line width=0.6pt
+  },
+  base/.style={
+    rectangle, draw=gold, fill=gold!15,
+    minimum width=11cm, minimum height=0.9cm,
+    align=center, rounded corners=3pt, line width=0.8pt
+  },
+  top/.style={
+    rectangle, draw=gold, fill=gold!15,
+    minimum width=11cm, minimum height=0.9cm,
+    align=center, rounded corners=3pt, line width=0.8pt
+  }
+]
+  \node[base] (base) at (0,0) {\textbf{اللسانيات الجنائية}};
+  \node[pillar] (p1) at (-3.8,2) {\textbf{لغة القانون}\\[2pt]{\footnotesize وضوح النصوص}\\{\footnotesize التشريعية}};
+  \node[pillar] (p2) at (0,2) {\textbf{اللغة في العملية}\\{\footnotesize الاستجواب}\\{\footnotesize الشهادة}};
+  \node[pillar] (p3) at (3.8,2) {\textbf{اللغة كدليل}\\[2pt]{\footnotesize تحديد الهوية}\\{\footnotesize كشف التزوير}};
+  \node[top] (top) at (0,3.8) {\textbf{تصنيف جيبونز} (2003)};
+  \draw[gold, line width=0.5pt] (base.north -| p1) -- (p1.south);
+  \draw[gold, line width=0.5pt] (base.north) -- (p2.south);
+  \draw[gold, line width=0.5pt] (base.north -| p3) -- (p3.south);
+  \draw[gold, line width=0.5pt] (p1.north) -- (p1.north |- top.south);
+  \draw[gold, line width=0.5pt] (p2.north) -- (top.south);
+  \draw[gold, line width=0.5pt] (p3.north) -- (p3.north |- top.south);
+\end{tikzpicture}
+\end{document}
+

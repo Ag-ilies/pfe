@@ -1,0 +1,99 @@
+﻿\documentclass[border=12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, mindmap}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\definecolor{darkblue}{HTML}{444444}
+\definecolor{darkred}{HTML}{444444}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  center/.style={
+    circle, draw=gold, fill=gold!20,
+    minimum size=3.4cm, align=center,
+    font=\bfseries\small, line width=1pt,
+    text width=3cm
+  },
+  cat/.style={
+    rectangle, draw=gold, fill=gold!15,
+    minimum width=4.5cm, minimum height=1cm,
+    text width=4.2cm, align=center,
+    rounded corners=4pt, line width=0.8pt,
+    font=\small\bfseries
+  },
+  subcat/.style={
+    rectangle, draw=gold!60, fill=gold!5,
+    text width=3.8cm, align=center,
+    rounded corners=2pt, line width=0.4pt,
+    font=\footnotesize, inner sep=5pt
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  % العنوان
+  \node[font=\large\bfseries, text=gold] at (0, 2.4) {\RL{تصنيف الجرائم اللغوية الرقمية في اللسانيات الجنائية}};
+
+  % المركز
+  \node[center] (core) at (0,0) {\RL{الجريمة}\\\RL{اللغوية}\\\RL{الرقمية}};
+
+  % الفئة 1 (أعلى اليسار)
+  \node[cat] (c1) at (-5.6, 1.5) {\RL{التحرش والتهديد الإلكتروني}};
+  \node[subcat] at (-5.6, 0.3) {%
+    \RL{• رسائل تهديد الشبكات}\\
+    \RL{• التنمر المتكرر (Cyberbullying)}\\
+    \RL{• مطاردة رقمية}%
+  };
+
+  % الفئة 2 (أعلى اليمين)
+  \node[cat] (c2) at (5.6, 1.5) {\RL{انتحال الشخصية الرقمية}};
+  \node[subcat] at (5.6, 0.3) {%
+    \RL{• محاكاة الأسلوب الكتابي}\\
+    \RL{• حسابات مزورة بهوية حقيقية}\\
+    \RL{• التزييف اللغوي العميق}%
+  };
+
+  % الفئة 3 (أسفل)
+  \node[cat] (c3) at (0, -3.2) {\RL{الاحتيال والتضليل اللغوي}};
+  \node[subcat] at (0, -4.4) {%
+    \RL{• رسائل التصيد (Phishing)}\\
+    \RL{• أخبار زائفة لجهات رسمية}\\
+    \RL{• تحريض لغوي مبطّن}%
+  };
+
+  % الفئة 4 (اليسار)
+  \node[cat] (c4) at (-5.6, -2.0) {\RL{التحريض والخطاب العدائي}};
+  \node[subcat] at (-5.6, -3.2) {%
+    \RL{• خطاب الكراهية المُمنهَج}\\
+    \RL{• التحريض على الإرهاب}\\
+    \RL{• الدعاية الإيديولوجية}%
+  };
+
+  % الفئة 5 (اليمين)
+  \node[cat] (c5) at (5.6, -2.0) {\RL{السرقة الأدبية الرقمية}};
+  \node[subcat] at (5.6, -3.2) {%
+    \RL{• الانتحال الأسلوبي المتعمد}\\
+    \RL{• نسب محتوى مزوَّر لمشهور}\\
+    \RL{• القرصنة الفردية المُعدَّلة}%
+  };
+
+  % الأسهم
+  \draw[arrow] (core.west)  -- (c1.east);
+  \draw[arrow] (core.east)  -- (c2.west);
+  \draw[arrow] (core.south) -- (c3.north);
+  \draw[arrow] (core.west)  to[out=210,in=60] (c4.north);
+  \draw[arrow] (core.east)  to[out=330,in=120] (c5.north);
+
+  % الخلاصة
+  \node[draw=gold, fill=gold!5, rounded corners=3pt,
+        text width=14cm, align=center, font=\footnotesize,
+        inner sep=7pt] at (0, -6.3) {%
+    \RL{\textcolor{gold}{\textbf{الأداة الجنائية:}} أسلوب «Style Under Pressure» (Grant, 2012) لكشف الهوية حين إخفائها}%
+  };
+
+\end{tikzpicture}
+\end{document}
+

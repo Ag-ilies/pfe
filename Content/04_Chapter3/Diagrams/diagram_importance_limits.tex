@@ -1,0 +1,62 @@
+﻿\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{fontspec}
+\setmainfont{Simplified Arabic}[Script=Arabic, Language=Arabic]
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\usepackage{xcolor}
+\definecolor{gold}{HTML}{555555}
+\definecolor{posgreen}{HTML}{444444}
+\definecolor{negred}{HTML}{666666}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  scalebox/.style={
+    rectangle, draw=gold, fill=gold!15,
+    text width=5.5cm, align=center,
+    rounded corners=5pt, line width=0.8pt,
+    minimum height=1.5cm, inner sep=8pt,
+    font=\bfseries
+  },
+  pros/.style={
+    rectangle, draw=posgreen, fill=posgreen!8,
+    text width=5cm, align=right,
+    rounded corners=3pt, line width=0.5pt,
+    inner sep=6pt, font=\footnotesize
+  },
+  cons/.style={
+    rectangle, draw=negred, fill=negred!5,
+    text width=5cm, align=right,
+    rounded corners=3pt, line width=0.5pt,
+    inner sep=6pt, font=\footnotesize
+  },
+  arrow/.style={-Stealth, gold, line width=0.7pt}
+]
+
+  \node[font=\large\bfseries, text=gold] at (0, 4.2) {\RL{أهمية اللسانيات الجنائية وحدودها}};
+
+  \node[scalebox] (imp) at (-4.5, 2.5) {\RL{الأهمية والإنجازات}};
+  \node[scalebox] (lim) at (4.5, 2.5) {\RL{الحدود والانتقادات}};
+
+  \node[pros] (p1) at (-4.5, 0.8) {{\color{posgreen}$\checkmark$}\ \RL{إنقاذ بريء من ظلم قضائي}};
+  \node[pros] (p2) at (-4.5, -0.7) {{\color{posgreen}$\checkmark$}\ \RL{كشف الاعترافات المنتزعة بالإكراه}};
+  \node[pros] (p3) at (-4.5, -2.2) {{\color{posgreen}$\checkmark$}\ \RL{حماية الفئات اللغوية الهشة}};
+  \node[pros] (p4) at (-4.5, -3.7) {{\color{posgreen}$\checkmark$}\ \RL{تجريم التهديدات الإلكترونية}};
+
+  \node[cons] (c1) at (4.5, 0.8) {{\color{negred}$\times$}\ \RL{خطر التحيز التأكيدي للخبير}};
+  \node[cons] (c2) at (4.5, -0.7) {{\color{negred}$\times$}\ \RL{غياب معايير دولية موحدة}};
+  \node[cons] (c3) at (4.5, -2.2) {{\color{negred}$\times$}\ \RL{هشاشة تحليل النصوص القصيرة}};
+  \node[cons] (c4) at (4.5, -3.7) {{\color{negred}$\times$}\ \RL{إشكالية الصندوق الأسود الرقمي}};
+
+  \draw[arrow] (imp.south) -- (p1.north);
+  \draw[arrow] (lim.south) -- (c1.north);
+
+  \node[draw=gold, fill=gold!10, rounded corners=4pt, text width=14cm, align=center,
+        font=\small\bfseries, inner sep=8pt] at (0, -5.4) {%
+    \RL{الخلاصة: العلم الجيد يعترف بحدوده ويسعى لتطويرها --- الانتقادات دعوة للتحسين لا للإلغاء}%
+  };
+
+\end{tikzpicture}
+\end{document}
+
